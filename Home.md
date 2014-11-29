@@ -23,6 +23,11 @@ websam3d4c.example.com
 * 3d4c are the last two octets of the Mac address in hexadecimal.
 
 It is Open Source, so this can change whenever needed.
+# Access
+The CFEngine Roadshow has two classes of servers:
+* Utility servers, belonging to The CFEngine Roadshow set of cooperating servers
+* Common nodes
+Common nodes all are accessible with the special private key available here: http://wiki.webhuis.nl/index.php/The_CFengine_Roadshow. Utility are only accessible with a private key only available to the inner circle.
 
 # Functionality
 The CFEngine Roadshow aims at offering support for single task nodes.
