@@ -50,9 +50,9 @@ The CFEngine Roadshow will support the following webservers
 
 ## Name server
 * Powerdns (pdns)
-** mysql backend
-** postgresql backend
-** mariaDB backend
+- mysql backend
+- postgresql backend
+- mariaDB backend
 ## File server
 * Sambaserver
 * nfs server
