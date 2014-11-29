@@ -42,3 +42,17 @@ The CFEngine Roadshow will support the following webservers
 * wjb, jBoss
 * wap, Apache2 webserver
 * wng, nginx webserver
+
+## Database server
+* Mysql
+* Postgresql
+* MariaDB
+
+## Name server
+* Powerdns (pdns)
+** mysql backend
+** postgresql backend
+** mariaDB backend
+## File server
+* Sambaserver
+* nfs server
