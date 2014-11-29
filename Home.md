@@ -57,3 +57,4 @@ The CFEngine Roadshow will support the following webservers
 ## File server
 * Sambaserver
 * nfs server
+* backup / recovery
