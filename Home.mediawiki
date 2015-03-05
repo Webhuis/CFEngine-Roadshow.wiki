@@ -12,8 +12,8 @@ The goal of CFEngine Roadshow Team is to provide the following:
 
 The CFEngine Roadshow uses an arbitrary naming convention: aaabbbcccc
 Where
-* aaa is a mnemonic for the role and thus the installed software
-* bbb is the function or implementation of the software.
+* aaabbb is a mnemonic for the role and thus the installed software
+* bbb is the function, sometimes used like in utl for CFEngine Roadshow utility servers
 * cccc is in hexadecimal the last two octets of the Mac address of the node, ust to make it unique.
 
 Example: Tomcat webserver running the sample app:
@@ -63,3 +63,41 @@ The CFEngine Roadshow will support the following webservers
 * Sambaserver
 * nfs server
 * backup / recovery
+# Generating VM's
+## CentOS
+## Debian
+First the generation script:
+ #!/bin/bash
+
+ lvcreate -L ${rvg_size} -n ${fqdn}-rvg  ${lvm_root_vg}
+
+ pause 5
+
+ virt-install --connect qemu:///system -n ${fqdn} -r ${vm_mem_size} --vcpu=1 --disk path=${lvm_root_vg}/${fqdn}-rvg \
+             -l ${netboot} --os-type linux --os-variant ${debian} --accelerate --network=bridge:br0 --hvm --vnc --debug \
+             --extra-args "auto=true preseed/url=${preseed} netcfg/disable_dhcp=true netcfg/get_ipaddress=${ip} netcfg/get_netmask=${netmask}
+                           netcfg/get_gateway=${gateway} netcfg/get_nameservers=${nameserver} hostname=${fqdn}"
+
+ echo "Domein generatie in gang"
+Feeding data to the script:
+ #!/bin/bash
+
+ export domU="mngmys0019"
+ export rvg_size="2G"
+ export vm_mem_size="256"
+ export domein="webhuis.nl"
+ export fqdn=${domU}.${domein}
+
+ export netboot="http://mirror.webhuis.nl/debian/dists/jessie/main/installer-amd64"
+ export debian="debianwheezy"
+ export preseed="http://mirror.webhuis.nl/roadshow-preseed-noswap-jessie.cfg"
+ export ip="10.168.0.19"
+ export netmask="255.255.0.0"
+ export gateway="10.168.0.1"
+ export nameserver="10.168.0.17"
+
+ export lvm_root_vg='/dev/kvm-roadshow'
+
+ . /usr/local/bin/generate-domU.sh
+It can be observed that The CFEngine Roadshow uses very minimal servers. You can replace the install source by a mirror of your choice. The provided preseed file guarantees the creation of a really minimal images
+### Cloning
