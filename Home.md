@@ -41,6 +41,13 @@ The CFEngine Roadshow supports complex roles though. For instance
 * pdns nameserver with sql backend
 * ips, Intrusion prevention gateway operating as a proxy
 
+## Apps
+* Tomcat sample application, sample.war
+* Husdon, useless if you are a CFEngine user
+* Jenkins, useless if you are a CFEngine user
+* TestWeb
+* more apps will follow.
+
 ## Webserver
 The CFEngine Roadshow will support the following webservers
 * web, tomcat
