@@ -67,7 +67,7 @@ The CFEngine Roadshow will support the following webservers
 ## CentOS
 ## Debian
 First the generation script:
- #!/bin/bash
+ \#!/bin/bash
 
  lvcreate -L ${rvg_size} -n ${fqdn}-rvg  ${lvm_root_vg}
 
