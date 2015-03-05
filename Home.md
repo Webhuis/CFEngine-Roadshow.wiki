@@ -84,7 +84,7 @@ Feeding data to the script:
 
  \#!/bin/bash
 
- export domU="mngmys0019"
+ export domU="debian8-master"
  export rvg_size="2G"
  export vm_mem_size="256"
  export domein="webhuis.nl"
@@ -96,7 +96,7 @@ Feeding data to the script:
  export ip="10.168.0.19"
  export netmask="255.255.0.0"
  export gateway="10.168.0.1"
- export nameserver="10.168.0.17"
+ export nameserver="10.168.255.254"
 
  export lvm_root_vg='/dev/kvm-roadshow'
 
