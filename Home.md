@@ -76,8 +76,11 @@ First the generation script:
  pause 5
 
  virt-install --connect qemu:///system -n ${fqdn} -r ${vm_mem_size} --vcpu=1 --disk path=${lvm_root_vg}/${fqdn}-rvg \
+
  -l ${netboot} --os-type linux --os-variant ${debian} --accelerate --network=bridge:br0 --hvm --vnc --debug \
+
  --extra-args "auto=true preseed/url=${preseed} netcfg/disable_dhcp=true netcfg/get_ipaddress=${ip} netcfg/get_netmask=${netmask}
+
  netcfg/get_gateway=${gateway} netcfg/get_nameservers=${nameserver} hostname=${fqdn}"
 
  echo "Domein generatie in gang"
