@@ -67,6 +67,7 @@ The CFEngine Roadshow will support the following webservers
 ## CentOS
 ## Debian
 First the generation script:
+
  \#!/bin/bash
 
  lvcreate -L ${rvg_size} -n ${fqdn}-rvg  ${lvm_root_vg}
@@ -80,7 +81,8 @@ First the generation script:
 
  echo "Domein generatie in gang"
 Feeding data to the script:
- #!/bin/bash
+
+ \#!/bin/bash
 
  export domU="mngmys0019"
  export rvg_size="2G"
