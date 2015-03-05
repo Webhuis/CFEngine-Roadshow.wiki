@@ -76,9 +76,9 @@ First the generation script:
  pause 5
 
  virt-install --connect qemu:///system -n ${fqdn} -r ${vm_mem_size} --vcpu=1 --disk path=${lvm_root_vg}/${fqdn}-rvg \
-             -l ${netboot} --os-type linux --os-variant ${debian} --accelerate --network=bridge:br0 --hvm --vnc --debug \
-             --extra-args "auto=true preseed/url=${preseed} netcfg/disable_dhcp=true netcfg/get_ipaddress=${ip} netcfg/get_netmask=${netmask}
-                           netcfg/get_gateway=${gateway} netcfg/get_nameservers=${nameserver} hostname=${fqdn}"
+ -l ${netboot} --os-type linux --os-variant ${debian} --accelerate --network=bridge:br0 --hvm --vnc --debug \
+ --extra-args "auto=true preseed/url=${preseed} netcfg/disable_dhcp=true netcfg/get_ipaddress=${ip} netcfg/get_netmask=${netmask}
+ netcfg/get_gateway=${gateway} netcfg/get_nameservers=${nameserver} hostname=${fqdn}"
 
  echo "Domein generatie in gang"
 Feeding data to the script:
@@ -86,17 +86,27 @@ Feeding data to the script:
  \#!/bin/bash
 
  export domU="debian8-master"
+
  export rvg_size="2G"
+
  export vm_mem_size="256"
+
  export domein="webhuis.nl"
+
  export fqdn=${domU}.${domein}
 
  export netboot="http://mirror.webhuis.nl/debian/dists/jessie/main/installer-amd64"
+
  export debian="debianwheezy"
+
  export preseed="http://mirror.webhuis.nl/roadshow-preseed-noswap-jessie.cfg"
+
  export ip="10.168.0.19"
+
  export netmask="255.255.0.0"
+
  export gateway="10.168.0.1"
+
  export nameserver="10.168.255.254"
 
  export lvm_root_vg='/dev/kvm-roadshow'
