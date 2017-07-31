@@ -32,6 +32,7 @@ A strong host naming convention is of great value. The CFEngine Roadshow relied 
 * The role, derived from the name
 * Platform policies, just by using the sys variables
 * Organisation, environment, department ande location policies are derived from the hotname
+
 There still is some dynamic in the policies. A role is implemented by components that are specified in the the. The agent is only able to collect those specific policies when executing the role. 
 # Access
 The CFEngine Roadshow has two classes of servers:
