@@ -17,7 +17,7 @@ Where
 * e one letter for environment
 * dd two letters for department
 * ll two letters for location
-* # one digit for instance.
+* one digit for instance.
 
 Example: Tomcat webserver running the sample app:
 tctswhpdclo1.example.com
