@@ -10,17 +10,22 @@ The goal of CFEngine Roadshow Team is to provide the following:
 * To offer an interactive demonstration during which attendees are allowed to login to configured machines
 * To offer interactive configuration so that attendees are allowed to have nodes configured by The CFEngine Roadshow policy Hub
 
-The CFEngine Roadshow uses an arbitrary naming convention: aaabbbcccc
+The CFEngine Roadshow uses an arbitrary naming convention: rrrrooeddll#
 Where
-* aaabbb is a mnemonic for the role and thus the installed software
-* bbb is the function, sometimes used like in utl for CFEngine Roadshow utility servers
-* cccc is in hexadecimal the last two octets of the Mac address of the node, ust to make it unique.
+* rrrr is a mnemonic for the role and thus the installed software
+* oo stands for organisation
+* e one letter for environment
+* dd two letters for department
+* ll two letters for location
+* # one digit for instance.
 
 Example: Tomcat webserver running the sample app:
-websam3d4c.example.com
-* web stands for Tomcat Webserver
-* sam stands for the standard sample application that comes with every install
-* 3d4c are the last two octets of the Mac address in hexadecimal.
+tctswhpdclo1.example.com
+* tcts stands for Tomcat Webserver running the standard sample application that comes with every install
+* wh stands for Webhuis
+* stands for production
+* dc stands for data center
+* sw stands for Schoolweg
 
 It is Open Source, so this can change whenever needed.
 # Access
